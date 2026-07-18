@@ -142,12 +142,6 @@ def shrink_types(types, max_typed_dict_size):
     types = tuple(types)
     if len(types) == 0:
         return Any
-    if all(is_anonymous_typed_dict(typ) for typ in types):
-        return shrink_typed_dict_types(types, max_typed_dict_size)
-    # Don't rewrite anonymous TypedDict to Dict if the types are all the same,
-    # such as [Tuple[TypedDict(...)], Tuple[TypedDict(...)]].
-    if all(types_equal(typ, types[0]) for typ in types[1:]):
-        return types[0]
 
     # If they are all lists, shrink their argument types. This way, we avoid
     # rewriting heterogeneous anonymous TypedDicts to Dict.
