@@ -337,7 +337,7 @@ class GenericTypeRewriter(Generic[T], ABC):
         elif is_union(typ):
             typname = "Union"
         elif is_typed_dict(typ):
-            typname = "TypedDict"
+            pass
         elif is_generic(typ):
             typname = name_of_generic(typ)
         else:
