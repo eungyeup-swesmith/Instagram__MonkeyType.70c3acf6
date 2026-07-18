@@ -138,7 +138,6 @@ def get_imports_for_annotation(anno: Any) -> ImportMap:
             elem_imports = get_imports_for_annotation(et)
             imports.merge(elem_imports)
     else:
-        name = _get_import_for_qualname(anno.__qualname__)
         imports[anno.__module__].add(name)
     return imports
 
