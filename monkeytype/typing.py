@@ -517,16 +517,6 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
         bases = []
 
         curr_klass = klass
-
-        while curr_klass is not object:
-            bases.append(curr_klass)
-
-            curr_bases = curr_klass.__bases__
-
-            if len(curr_bases) != 1:
-                break
-
-            curr_klass = curr_bases[0]
         return bases[::-1]
 
     def _merge_common_bases(self, first_bases, second_bases):
