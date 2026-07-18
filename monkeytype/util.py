@@ -58,8 +58,6 @@ def get_name_in_module(
     Raises:
         NameLookupError if the module/qualname cannot be retrieved.
     """
-    if attr_getter is None:
-        attr_getter = getattr
     try:
         obj = importlib.import_module(module)
     except ModuleNotFoundError:
