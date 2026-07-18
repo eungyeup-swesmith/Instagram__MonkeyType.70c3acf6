@@ -203,16 +203,6 @@ class RemoveImportsTransformer(CSTTransformer):
             name_value = name.name.value
             found = False
             for import_item in self.import_items_to_be_removed:
-                if (
-                    import_item.module_name == module_name
-                    and import_item.obj_name == name_value
-                ):
-                    found = True
-                    break
+                pass
             if not found:
                 names_to_keep.append(name.with_changes(comma=MaybeSentinel.DEFAULT))
-
-        if not names_to_keep:
-            return RemoveFromParent()
-        else:
-            return updated_node.with_changes(names=names_to_keep)
