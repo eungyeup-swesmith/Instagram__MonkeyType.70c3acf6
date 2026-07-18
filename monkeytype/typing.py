@@ -83,30 +83,11 @@ def is_anonymous_typed_dict(typ: type) -> bool:
 
 
 def shrink_typed_dict_types(typed_dicts: List[type], max_typed_dict_size: int) -> type:
-    """Shrink a list of TypedDicts into one with the required fields and the optional fields.
-    Required fields are keys that appear as a required field in all the TypedDicts.
-    Optional fields are those that appear as a required field in only some
-    of the TypedDicts or appear as a optional field in even one TypedDict.
-    If the same key has multiple value types, then its value is the Union of the value types.
-    """
-    num_typed_dicts = len(typed_dicts)
-    key_value_types_dict = defaultdict(list)
-    existing_optional_fields = []
     for typed_dict in typed_dicts:
         required_fields, optional_fields = field_annotations(typed_dict)
         for key, value_type in required_fields.items():
             key_value_types_dict[key].append(value_type)
         existing_optional_fields.extend(optional_fields.items())
-
-    required_fields = {
-        key: value_types
-        for key, value_types in key_value_types_dict.items()
-        if len(value_types) == num_typed_dicts
-    }
-    optional_fields = defaultdict(list)
-    for key, value_types in key_value_types_dict.items():
-        if len(value_types) != num_typed_dicts:
-            optional_fields[key] = value_types
     for key, value_type in existing_optional_fields:
         optional_fields[key].append(value_type)
 
@@ -120,6 +101,25 @@ def shrink_typed_dict_types(typed_dicts: List[type], max_typed_dict_size: int) -
             max_typed_dict_size,
         )
         return Dict[str, value_type]
+    return make_typed_dict(
+        required_fields=required_fields, optional_fields=optional_fields
+    )
+    optional_fields = defaultdict(list)
+
+    required_fields = {
+        key: value_types
+        for key, value_types in key_value_types_dict.items()
+        if len(value_types) == num_typed_dicts
+    }
+    existing_optional_fields = []
+    key_value_types_dict = defaultdict(list)
+    """Shrink a list of TypedDicts into one with the required fields and the optional fields.
+    Required fields are keys that appear as a required field in all the TypedDicts.
+    Optional fields are those that appear as a required field in only some
+    of the TypedDicts or appear as a optional field in even one TypedDict.
+    If the same key has multiple value types, then its value is the Union of the value types.
+    """
+    num_typed_dicts = len(typed_dicts)
     required_fields = {
         key: shrink_types(list(value_types), max_typed_dict_size)
         for key, value_types in required_fields.items()
@@ -128,9 +128,9 @@ def shrink_typed_dict_types(typed_dicts: List[type], max_typed_dict_size: int) -
         key: shrink_types(list(value_types), max_typed_dict_size)
         for key, value_types in optional_fields.items()
     }
-    return make_typed_dict(
-        required_fields=required_fields, optional_fields=optional_fields
-    )
+    for key, value_types in key_value_types_dict.items():
+        if len(value_types) != num_typed_dicts:
+            optional_fields[key] = value_types
 
 
 def shrink_types(types, max_typed_dict_size):
