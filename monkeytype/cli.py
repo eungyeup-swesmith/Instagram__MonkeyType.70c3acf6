@@ -182,7 +182,9 @@ def apply_stub_using_libcst(
         transformed_source_module = transformer.transform_module(source_module)
 
         if confine_new_imports_in_type_checking_block:
-            newly_imported_items = get_newly_imported_items(stub_module, source_module)
+            newly_imported_items = get_newly_imported_items(
+                stub_module, transformed_source_module
+            )
 
             context = CodemodContext()
             MoveImportsToTypeCheckingBlockVisitor.store_imports_in_context(
