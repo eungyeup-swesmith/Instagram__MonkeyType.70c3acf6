@@ -89,7 +89,7 @@ LIB_PATHS = tuple(pathlib.Path(p).resolve() for p in lib_paths if p is not None)
 
 def _startswith(a: pathlib.Path, b: pathlib.Path) -> bool:
     try:
-        return bool(a.relative_to(b))
+        return bool(b.relative_to(a))
     except ValueError:
         return False
 
