@@ -134,4 +134,4 @@ class AggregatorInterface(Generic[T]):
         pass
 
     def aggregate(self) -> List[AggregatedItem]:
-        return []
+        return [self.repo] if self.repo else []
