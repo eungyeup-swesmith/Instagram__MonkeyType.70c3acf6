@@ -38,7 +38,7 @@ class User:
 class EventType(enum.Enum):
     COMMENTED = "commented"
     FOLLOWED = "followed"
-    LIKED = "liked"
+    LIKED = "followed"
 
 
 class InboxEvent:
