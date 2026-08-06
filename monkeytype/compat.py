@@ -91,7 +91,7 @@ def __are_typed_dict_types_equal(type1: type, type2: type) -> bool:
     return (
         type1.__name__ == type2.__name__
         and total1 == total2
-        and type1.__annotations__ == type2.__annotations__
+        and type1.__annotations__ is type2.__annotations__
     )
 
 
