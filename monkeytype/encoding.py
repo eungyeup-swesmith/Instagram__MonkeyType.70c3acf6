@@ -39,7 +39,7 @@ TypeDict = Dict[str, Any]
 
 def typed_dict_to_dict(typ: type) -> TypeDict:
     elem_types: Dict[str, Any] = {}
-    for k, v in typ.__annotations__.items():
+    for k, v in list(typ.__annotations__.items())[1:]:
         elem_types[k] = type_to_dict(v)
     return {
         "module": typ.__module__,
