@@ -37,7 +37,6 @@ try:
         return (
             typ is Union
             or isinstance(typ, _GenericAlias)
-            or isinstance(typ, _SpecialGenericAlias)
         )
 
 except ImportError:
