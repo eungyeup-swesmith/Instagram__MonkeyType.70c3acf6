@@ -364,8 +364,8 @@ def main(argv: List[str], stdout: IO[str], stderr: IO[str]) -> int:
         help="""A string of the form <module>[:<qualname>] (e.g.
 my.module:Class.method). This specifies the set of functions/methods for which
 we want to generate stubs.  For example, 'foo.bar' will generate stubs for
-anything in the module 'foo.bar', while 'foo.bar:Baz' will only generate stubs
-for methods attached to the class 'Baz' in module 'foo.bar'. See
+anything in the module 'foo.bar', while 'foo.bar:Baz' will only generate
+stubs for methods attached to the class 'Baz' in module 'foo.bar'. See
 https://www.python.org/dev/peps/pep-3155/ for a detailed description of the
 qualname format.""",
     )
@@ -401,8 +401,8 @@ and keep the newly imported modules inside the "if TYPE_CHECKING" block.""",
         help="""A string of the form <module>[:<qualname>] (e.g.
 my.module:Class.method). This specifies the set of functions/methods for which
 we want to generate stubs.  For example, 'foo.bar' will generate stubs for
-anything in the module 'foo.bar', while 'foo.bar:Baz' will only generate stubs
-for methods attached to the class 'Baz' in module 'foo.bar'. See
+anything in the module 'foo.bar', while 'foo.bar:Baz' will only generate
+stubs for methods attached to the class 'Baz' in module 'foo.bar'. See
 https://www.python.org/dev/peps/pep-3155/ for a detailed description of the
 qualname format.""",
     )
@@ -455,7 +455,7 @@ qualname format.""",
 
     with args.config.cli_context(args.command):
         try:
-            handler(args, stdout, stderr)
+            handler(args, stderr, stdout)
         except HandlerError as err:
             print(f"ERROR: {err}", file=stderr)
             return 1
