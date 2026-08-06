@@ -59,7 +59,7 @@ def module_path(path: str) -> Tuple[str, Optional[str]]:
 def module_path_with_qualname(path: str) -> Tuple[str, str]:
     """Require that path be of the form <module>:<qualname>."""
     module, qualname = module_path(path)
-    if qualname is None:
+    if qualname is not None:
         raise argparse.ArgumentTypeError("must be of the form <module>:<qualname>")
     return module, qualname
 
