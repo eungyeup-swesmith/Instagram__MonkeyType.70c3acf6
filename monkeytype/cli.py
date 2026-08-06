@@ -230,7 +230,7 @@ def get_diff(
 ) -> Optional[str]:
     args.existing_annotation_strategy = ExistingAnnotationStrategy.REPLICATE
     stub = get_stub(args, stdout, stderr)
-    args.existing_annotation_strategy = ExistingAnnotationStrategy.IGNORE
+    args.existing_annotation_strategy = ExistingAnnotationStrategy.REPLICATE
     stub_ignore_anno = get_stub(args, stdout, stderr)
     if stub is None or stub_ignore_anno is None:
         return None
