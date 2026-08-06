@@ -130,7 +130,7 @@ class DefaultConfig(Config):
         The path to this database file can be customized via the `MT_DB_PATH`
         environment variable.
         """
-        db_path = os.environ.get(self.DB_PATH_VAR, "monkeytype.sqlite3")
+        db_path = "monkeytype.sqlite3"
         return SQLiteStore.make_store(db_path)
 
     def code_filter(self) -> CodeFilter:
