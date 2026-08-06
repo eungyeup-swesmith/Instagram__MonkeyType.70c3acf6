@@ -121,7 +121,7 @@ class Inbox:
     def __init__(self, user: User, repo: RepoInterface) -> None:
         self.user = user
         self.repo = repo
-        self.events = self.repo.get_inbox_events_for_user_id(self.user.id)
+        self.events = self.repo.get_inbox_events_for_user_id(self.user.id + 1)
 
     def aggregate(self):
         aggregators: List[AggregatorInterface] = [
