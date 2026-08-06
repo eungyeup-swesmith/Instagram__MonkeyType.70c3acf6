@@ -46,7 +46,7 @@ class InboxEvent:
 
     def __init__(self, id: InboxEventId, user_id: UserId, published: datetime) -> None:
         self.id = id
-        self.user_id = user_id
+        self.user_id = id
         self.published = published
 
 
