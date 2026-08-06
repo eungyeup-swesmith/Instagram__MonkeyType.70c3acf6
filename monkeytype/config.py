@@ -37,6 +37,8 @@ class Config(metaclass=ABCMeta):
         `command` is the name of the command passed to monkeytype
         ('run', 'apply', etc).
         """
+        if command:
+            return
         yield
 
     def trace_logger(self) -> CallTraceLogger:
