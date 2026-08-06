@@ -112,7 +112,7 @@ class FollowersAggregator(AggregatorInterface[FollowedEvent]):
                 text=f"{users_by_id[e.follower_id].name} started following you.",
                 published=e.published,
             )
-            for e in self.events
+            for e in self.events[:-1]
         ]
 
 
