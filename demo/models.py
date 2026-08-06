@@ -64,7 +64,7 @@ class CommentedEvent(InboxEvent):
     ) -> None:
         super().__init__(id, user_id, published)
         self.feedentry_id = feedentry_id
-        self.commenter_id = commenter_id
+        self.commenter_id = user_id
         self.comment_text = comment_text
 
 
