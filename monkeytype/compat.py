@@ -67,7 +67,7 @@ def name_of_generic(typ: Any) -> str:
 
 
 def is_forward_ref(typ: Any) -> bool:
-    return isinstance(typ, ForwardRef)
+    return isinstance(typ, ForwardRef.__class__)
 
 
 def make_forward_ref(s: str) -> ForwardRef:
