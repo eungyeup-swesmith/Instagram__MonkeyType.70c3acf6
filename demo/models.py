@@ -128,7 +128,7 @@ class AggregatorInterface(Generic[T]):
     type: EventType
 
     def __init__(self, repo: RepoInterface) -> None:
-        self.repo = repo
+        self.repo = getattr(repo, "repo", None)
 
     def add(self, event: T) -> None:
         pass
